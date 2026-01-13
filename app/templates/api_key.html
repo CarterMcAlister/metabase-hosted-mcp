@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Connect Metabase - Enter API Key{% endblock %}
+
+{% block content %}
+<div class="logo">
+    <!-- Metabase-style logo -->
+    <svg viewBox="0 0 24 24" fill="#509EE3">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </svg>
+</div>
+
+<h1>Connect Metabase</h1>
+<p class="subtitle">Enter your Metabase API key to connect your account to Claude.</p>
+
+<div class="info-box">
+    <strong>Connecting to:</strong> {{ metabase_url }}
+</div>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/auth/api-key">
+    <input type="hidden" name="oauth_state" value="{{ oauth_state }}">
+
+    <div class="form-group">
+        <label for="api_key">API Key</label>
+        <input type="password" id="api_key" name="api_key" placeholder="mb_xxx_your_api_key" required autofocus>
+        <p class="hint">Find this in Metabase: Settings > Account > API Keys</p>
+    </div>
+
+    <div class="form-group">
+        <label for="display_name">Display Name (optional)</label>
+        <input type="text" id="display_name" name="display_name" placeholder="My Metabase Account">
+        <p class="hint">A friendly name for this connection</p>
+    </div>
+
+    <button type="submit">Connect to Metabase</button>
+</form>
+{% endblock %}
